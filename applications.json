@@ -1,0 +1,35 @@
+[
+    {
+        "job_id": "JOB001",
+        "worker_id": "USR002",
+        "id": "APP001",
+        "date": "2026-05-15",
+        "status": "Applied"
+    },
+    {
+        "job_id": "JOB004",
+        "worker_id": "USR002",
+        "id": "APP002",
+        "date": "2026-05-15",
+        "status": "Applied"
+    },
+    {
+        "job_id": "JOB004",
+        "worker_id": "USR002",
+        "id": "APP003",
+        "date": "2026-05-15",
+        "status": "Applied"
+    },
+    {
+        "job_id": "JOB004",
+        "worker_id": "USR002",
+        "id": "APP004",
+        "date": "2026-05-15",
+        "status": "Applied"
+    },
+    {
+        "job_id": "JOB004",
+        "worker_id": "USR002",
+        "worker_name": "anu"
+    }
+]

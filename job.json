@@ -1,0 +1,63 @@
+[
+    {
+        "title": "Rice Harvesting",
+        "wage": "1000",
+        "location": "kurnool",
+        "employer_id": "USR001",
+        "id": "JOB001",
+        "status": "Open"
+    },
+    {
+        "title": "Rice Harvesting",
+        "wage": "1001",
+        "location": "kurnool",
+        "employer_id": "USR001",
+        "id": "JOB002",
+        "status": "Completed",
+        "assigned_to": "USR002"
+    },
+    {
+        "title": "watering",
+        "wage": "500",
+        "location": "kurnool",
+        "employer_id": "USR001",
+        "id": "JOB003",
+        "status": "Completed",
+        "assigned_to": "USR002"
+    },
+    {
+        "title": "flower cutting",
+        "wage": "400",
+        "location": "kadapa",
+        "employer_id": "USR001",
+        "id": "JOB004",
+        "status": "Completed",
+        "assigned_to": "USR002"
+    },
+    {
+        "title": "flower cutting",
+        "desc": "rose flowers field",
+        "type": "Agriculture",
+        "req": "4",
+        "wage": "500",
+        "loc": "kadapa",
+        "start": "2026-05-16",
+        "employer_id": "USR001",
+        "id": "J005",
+        "status": "Assigned",
+        "assigned_to": "USR002"
+    },
+    {
+        "title": "driving",
+        "desc": "driving",
+        "type": "",
+        "req": "2",
+        "wage": "298",
+        "loc": "kurnool",
+        "start": "2026-05-05",
+        "employer_id": "USR001",
+        "id": "J006",
+        "status": "Completed",
+        "assigned_to": "W005"
+    }
+]

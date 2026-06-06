@@ -1,0 +1,42 @@
+[
+    {
+        "id": "USR001",
+        "name": "sangeetha",
+        "phone": "8179202806",
+        "village": "nellor",
+        "role": "Employer",
+        "password": "123"
+    },
+    {
+        "id": "USR002",
+        "name": "anu",
+        "phone": "7337669870",
+        "village": "kurnool",
+        "role": "Worker",
+        "password": "1234"
+    },
+    {
+        "name": "maya",
+        "phone": "1234567890",
+        "village": "kurnool",
+        "role": "Worker",
+        "password": "123",
+        "id": "USR003"
+    },
+    {
+        "name": "",
+        "phone": "",
+        "village": "",
+        "role": "Employer",
+        "password": "",
+        "id": "E004"
+    },
+    {
+        "name": "maya",
+        "phone": "1234567890",
+        "village": "kurnool",
+        "role": "Worker",
+        "password": "1234",
+        "id": "W005"
+    }
+]

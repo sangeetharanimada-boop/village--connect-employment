@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Workforce Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="village-scenery-bg">
+        <div class="sky-overlay-gradient"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="logo">🌾 Village Connect</div>
+        <div class="nav-buttons" id="navAuth">
+            <button onclick="showLogin()"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+            <button onclick="showRegister()"><i class="fa-solid fa-user-plus"></i> Register</button>
+        </div>
+        <div class="nav-buttons" id="navProfile" style="display:none;">
+            <button onclick="location.reload()"><i class="fa-solid fa-power-off"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-container" id="authBox">
+        <div class="table-card glass animate-fade">
+            <div class="card-header-accent"></div>
+            <h2 id="formTitle"><i class="fa-solid fa-lock text-green"></i> Village Login</h2>
+            <form id="authForm">
+                <div id="registerFields" style="display:none;">
+                    <div class="table-row"><label>Full Name</label><input type="text" id="name" placeholder="Enter your full name"></div>
+                    <div class="table-row"><label>Phone</label><input type="text" id="phone" placeholder="Enter phone number"></div>
+                    <div class="table-row"><label>Village</label><input type="text" id="village" placeholder="Enter your village"></div>
+                    <div class="table-row"><label>Role</label>
+                        <select id="role">
+                            <option value="Employer">Employer</option>
+                            <option value="Worker">Worker</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-row" id="loginIDRow"><label>User ID</label><input type="text" id="user_id_input" placeholder="e.g. USR001"></div>
+                <div class="table-row"><label>Password</label><input type="password" id="password_input" placeholder="••••••••"></div>
+                <button type="submit" class="submit-btn"><i class="fa-solid fa-circle-check"></i> Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-container" id="dashboard" style="display:none;">
+        <div class="table-card glass dashboard-wide animate-fade">
+            <div class="card-header-accent"></div>
+            <h2 id="welcomeMsg">Namaste</h2>
+            
+            <div id="employerDashboard" style="display:none;">
+                <div class="menu-grid">
+                    <button class="menu-item active" id="btn-sec-post" onclick="showEmpSection('post')"><i class="fa-solid fa-file-circle-plus"></i> 1. Post a New Job</button>
+                    <button class="menu-item" id="btn-sec-view_apps" onclick="showEmpSection('view_apps')"><i class="fa-solid fa-users-viewfinder"></i> 2. View Applications</button>
+                    <button class="menu-item" id="btn-sec-assign" onclick="showEmpSection('assign')"><i class="fa-solid fa-user-check"></i> 3. Select / Assign Worker</button>
+                    <button class="menu-item" id="btn-sec-complete" onclick="showEmpSection('complete')"><i class="fa-solid fa-square-check"></i> 4. Mark Job as Completed</button>
+                    <button class="menu-item" id="btn-sec-history" onclick="showEmpSection('history')"><i class="fa-solid fa-clock-history"></i> 5. View My Job History</button>
+                </div>
+
+                <div id="empContent" class="dashboard-content-area">
+                    <div id="sec-post" class="emp-sec">
+                        <h3><i class="fa-solid fa-pen-to-square text-green"></i> Step 5 — Post a Job</h3>
+                        <div class="vertical-table">
+                            <div class="table-row"><label>Job Title</label><input type="text" id="jobTitle" placeholder="Paddy Harvesting"></div>
+                            <div class="table-row"><label>Description</label><input type="text" id="jobDesc" placeholder="Harvest paddy fields"></div>
+                            <div class="table-row"><label>Work Type</label><input type="text" id="jobType" placeholder="Agriculture"></div>
+                            <div class="table-row"><label>Workers Needed</label><input type="number" id="jobReq" placeholder="5"></div>
+                            <div class="table-row"><label>Wage/Day (₹)</label><input type="number" id="jobWage" placeholder="500"></div>
+                            <div class="table-row"><label>Location</label><input type="text" id="jobLoc" placeholder="Dharwad"></div>
+                            <div class="table-row"><label>Start Date</label><input type="date" id="jobStart"></div>
+                            <button onclick="postNewJob()" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Post Job Successfully</button>
+                        </div>
+                    </div>
+
+                    <div id="sec-view_apps" class="emp-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-envelope-open-text text-green"></i> Step 9 — Applications Received</h3>
+                        <div id="employerAppList"></div>
+                    </div>
+
+                    <div id="sec-assign" class="emp-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-user-gear text-green"></i> Step 9 — Assign Worker to Task</h3>
+                        <div id="assignList"></div>
+                    </div>
+
+                    <div id="sec-complete" class="emp-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-circle-check text-green"></i> Step 10 — Mark Completed</h3>
+                        <div id="completeJobList"></div>
+                    </div>
+
+                    <div id="sec-history" class="emp-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-chart-pie text-green"></i> Step 11 — History / Reports Summary</h3>
+                        <div id="historyReport" class="glass report-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="workerDashboard" style="display:none;">
+                <div class="menu-grid">
+                    <button class="menu-item active" id="btn-wsec-open" onclick="showWorkSection('open')"><i class="fa-solid fa-briefcase"></i> 1. View All Open Jobs</button>
+                    <button class="menu-item" id="btn-wsec-search" onclick="showWorkSection('search')"><i class="fa-solid fa-magnifying-glass-chart"></i> 2. Search Jobs</button>
+                    <button class="menu-item" id="btn-wsec-myjobs" onclick="showWorkSection('myjobs')"><i class="fa-solid fa-list-check"></i> 3. View My Assigned Jobs</button>
+                </div>
+                
+                <div id="workerContent" class="dashboard-content-area">
+                    <div id="wsec-open" class="work-sec">
+                        <h3><i class="fa-solid fa-seedling text-green"></i> Available Village Work Opportunities</h3>
+                        <div id="jobList" class="job-grid"></div>
+                    </div>
+
+                    <div id="wsec-search" class="work-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-magnifying-glass text-green"></i> Search Live Openings</h3>
+                        <div class="search-bar-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="jobSearchInput" placeholder="Enter keywords, job title, or location..." onkeyup="filterJobs()">
+                        </div>
+                        <div id="searchResultsList" class="job-grid" style="margin-top:20px;"></div>
+                    </div>
+
+                    <div id="wsec-myjobs" class="work-sec" style="display:none;">
+                        <h3><i class="fa-solid fa-business-time text-green"></i> My Assigned Tasks & Real-time Status</h3>
+                        <div id="myTasks" class="job-grid"></div>
+                    </div>
+                </div>
+
+                <div class="earnings-box glass">
+                    <div class="job-earnings-breakdown">
+                        <h4><i class="fa-solid fa-wallet"></i> Individual Job Earnings Breakdown:</h4>
+                        <div id="individualJobEarningsList"><p style="font-size: 0.95rem; color: #555; font-style: italic;">No completed job payments recorded yet.</p></div>
+                    </div>
+                    <hr class="divider">
+                    <div class="total-summary-row">
+                        <strong>Total Wages Earned Status:</strong>
+                        <span class="total-badge" id="totalEarnings">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
